@@ -1,0 +1,1016 @@
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #C0E3C8;
+  --foreground: #181C19;
+  --muted: #626963;
+
+  --primary: #85D68E;
+  --accent-text: #28783D;
+
+  --hover-background: #85D68E14;
+  --hover-border: #85D68E;
+  --border: #E3E9E4;
+
+  --radius: 8px;
+}
+
+.dark {
+  --background: #101411;
+  --foreground: #F1F5F1;
+  --muted: #A1ACA3;
+
+  --accent-text: #85D68E;
+  --border: #2A342C;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-accent-text: var(--accent-text);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 250ms ease,
+              color 250ms ease;
+}
+
+::selection {
+  background: #85D68E;
+  color: #181C19;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.theme-toggle:hover {
+  background: var(--hover-background);
+  border-color: var(--primary);
+  color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+
+
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  height: 40px;
+  padding: 0 10px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.language-switcher:hover {
+  background: var(--hover-background);
+  border-color: var(--primary);
+  color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.language-switcher:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Experience Card */
+
+.experience-card {
+  position: relative;
+  isolation: isolate;
+  padding: 20px;
+  background: transparent;
+  border-radius: var(--radius);
+
+  transition:
+    transform 280ms ease,
+    background-color 280ms ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-4px);
+  background: var(--hover-background);
+}
+
+/* Animated Border */
+
+.experience-border {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.experience-border rect {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.2px;
+
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+
+  transition: stroke-dashoffset 150ms ease;
+}
+
+.experience-card:hover .experience-border rect {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card:hover {
+    transform: none;
+  }
+}
+
+
+
+
+/* =========================
+   PROJECT STACK
+========================= */
+
+.project-stack {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  padding-bottom: 10px;
+}
+
+.project-stack-item {
+  position: sticky;
+  top: var(--stack-top);
+  min-width: 0;
+}
+
+.project-scroll-marker {
+  height: 48px;
+  pointer-events: none;
+}
+
+.project-scroll-marker:last-child {
+  height: 1px;
+}
+
+/* MOTION LAYER */
+
+.project-motion-layer {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--background);
+  will-change: transform;
+}
+
+/* =========================
+   PROJECT CARD
+========================= */
+
+.project-card {
+  position: relative;
+
+  min-height: 340px;
+  padding: 24px;
+
+  background: transparent;
+  border-radius: var(--radius);
+
+  transition:
+    background-color 150ms ease,
+    transform 180ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  background-color: var(--hover-background);
+  transform: translateY(-4px);
+}
+
+/* =========================
+   ANIMATED GREEN BORDER
+========================= */
+
+.project-border {
+  position: absolute;
+  inset: 1px;
+
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+
+  overflow: visible;
+  pointer-events: none;
+}
+
+.project-border rect {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.2px;
+
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+
+  transition: stroke-dashoffset 650ms ease;
+}
+
+.project-card:hover .project-border rect,
+.project-card:focus-within .project-border rect {
+  stroke-dashoffset: 0;
+}
+
+.project-stack-item:has(:focus-visible) {
+  z-index: 20 !important;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 767px) {
+  .project-stack {
+    padding-bottom: 0;
+  }
+
+  .project-stack-item {
+    position: relative;
+    top: auto;
+  }
+
+  .project-motion-layer {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .project-card {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .project-scroll-marker {
+    height: 24px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-stack {
+    padding-bottom: 0;
+  }
+
+  .project-stack-item {
+    position: relative;
+    top: auto;
+  }
+
+  .project-motion-layer,
+  .project-card,
+  .project-card img {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .project-border rect {
+    transition: none;
+  }
+}
+
+
+/* =========================
+   PREMIUM PROJECT DESIGN
+========================= */
+
+.project-card {
+  padding: 24px;
+  min-height: 360px;
+}
+
+/* Project Header */
+
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.project-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.project-number {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.project-label-line {
+  width: 24px;
+  height: 1px;
+  background: var(--primary);
+  transition: width 300ms ease;
+}
+
+.project-card:hover .project-label-line {
+  width: 40px;
+}
+
+.project-count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Project Screenshot */
+
+.project-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 200px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+
+  transition: transform 250ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.04);
+}
+
+/* Empty Image Placeholder */
+
+.project-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  height: 100%;
+  background: var(--hover-background);
+  color: var(--accent-text);
+}
+
+.project-placeholder span {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Project Content */
+
+.project-content {
+  padding-top: 22px;
+}
+
+.project-title {
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+
+  color: var(--foreground);
+  transition: color 150ms ease;
+}
+
+.project-card:hover .project-title {
+  color: var(--accent-text);
+}
+
+.project-description {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* Technology List */
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 20px;
+}
+
+.project-technologies li {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.project-technologies li:not(:last-child)::after {
+  content: "";
+  width: 3px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* Project Links */
+
+.project-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+
+  transition: color 250ms ease;
+}
+
+.project-link:hover {
+  color: var(--accent-text);
+}
+
+.project-link svg {
+  transition: transform 250ms ease;
+}
+
+.project-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.project-link:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+  .project-card {
+    padding: 16px;
+    min-height: auto;
+  }
+
+  .project-title {
+    font-size: 22px;
+  }
+
+  .project-description {
+    font-size: 16px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image,
+  .project-link svg,
+  .project-label-line,
+  .project-title {
+    transition: none;
+  }
+
+  .project-card:hover .project-image,
+  .project-link:hover svg {
+    transform: none;
+  }
+}
+
+
+
+
+/* =========================
+   DEDICATED EMAIL PAGE
+========================= */
+
+.email-page {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--background);
+}
+
+.email-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.email-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 14px;
+  color: var(--muted);
+
+  transition: color 150ms ease;
+}
+
+.email-back-link:hover {
+  color: var(--accent-text);
+}
+
+.email-back-link svg {
+  transition: transform 180ms ease;
+}
+
+.email-back-link:hover svg {
+  transform: translateX(-5px);
+}
+
+.email-page-container {
+  max-width: 700px;
+  margin: 90px auto 80px;
+}
+
+.email-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--accent-text);
+}
+
+.email-eyebrow span {
+  width: 30px;
+  height: 1px;
+  background: var(--primary);
+}
+
+.email-page-title {
+  margin-top: 22px;
+
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+}
+
+.email-page-title span {
+  color: var(--accent-text);
+}
+
+.email-page-description {
+  margin-top: 18px;
+
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+/* =========================
+   FORM
+========================= */
+
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+
+  margin-top: 48px;
+}
+
+.email-field label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.email-field label span {
+  color: var(--accent-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.email-input-wrapper {
+  position: relative;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.email-input-wrapper input,
+.email-input-wrapper textarea {
+  display: block;
+  width: 100%;
+  padding: 15px 2px;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--foreground);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.email-input-wrapper textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.email-input-wrapper input::placeholder,
+.email-input-wrapper textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* Animated Underline */
+
+.email-input-line {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--accent-text);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 220ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  pointer-events: none;
+}
+
+.email-input-wrapper:focus-within
+.email-input-line {
+  transform: scaleX(1);
+}
+
+.email-field:focus-within label {
+  color: var(--accent-text);
+}
+
+.email-counter {
+  padding-top: 10px;
+
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.email-error {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+.dark .email-error {
+  color: #fca5a5;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.email-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 14px;
+
+  padding: 15px 26px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+
+  color: var(--accent-text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 180ms ease,
+    color 150ms ease;
+}
+
+.email-submit:hover {
+  border-color: var(--primary);
+  background: var(--hover-background);
+}
+
+.email-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.email-submit svg {
+  transition: transform 180ms ease;
+}
+
+.email-submit:hover:not(:disabled) svg {
+  transform: translate(3px, -3px);
+}
+
+.email-submit:focus-visible,
+.email-back-link:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+/* =========================
+   SUCCESS & ERROR FEEDBACK
+========================= */
+
+.email-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  padding: 18px;
+  border-radius: var(--radius);
+}
+
+.email-feedback svg {
+  flex-shrink: 0;
+}
+
+.email-feedback.success {
+  color: var(--accent-text);
+  background: var(--hover-background);
+  border: 1px solid var(--primary);
+}
+
+.email-feedback.error {
+  color: #b91c1c;
+  border: 1px solid #f87171;
+}
+
+.dark .email-feedback.error {
+  color: #fca5a5;
+}
+
+.email-feedback strong {
+  font-size: 15px;
+}
+
+.email-feedback p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Privacy */
+
+.email-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.email-privacy svg {
+  flex-shrink: 0;
+  color: var(--accent-text);
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .email-page {
+    padding: 18px;
+  }
+
+  .email-page-container {
+    margin-top: 50px;
+  }
+
+  .email-form {
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  .email-page-description {
+    font-size: 16px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .email-page *,
+  .email-page *::before,
+  .email-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ============================
+   GLOBAL ANIMATED BACKGROUND
+============================ */
+
+body {
+    isolation: isolate;
+}
+
+/* Whole website particles */
+
+.portfolio-global-canvas {
+    position: fixed;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Hero only sphere */
+
+body .portfolio-hero {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+}
+
+.portfolio-hero-canvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Email page background */
+
+body .email-page {
+    background: transparent;
+}
+
+/* Global pause button */
+
+.portfolio-global-pause {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 30;
+
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--background);
+    color: var(--accent-text);
+
+    cursor: pointer;
+
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease;
+}
+
+.portfolio-global-pause:hover {
+    transform: translateY(-2px);
+    border-color: #85d68e;
+}
+
+.portfolio-global-pause:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+}
+
+html[data-portfolio-motion-paused="true"]
+.portfolio-hero-available i {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-global-pause {
+        display: none;
+    }
+}
+
+
+
